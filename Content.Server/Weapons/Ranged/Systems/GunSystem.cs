@@ -185,12 +185,11 @@ public sealed partial class GunSystem : SharedGunSystem
                 RaiseLocalEvent(gun, ref spreadEvent);
 
                 var angles = LinearSpread(mapAngle - spreadEvent.Spread / 2,
-                    mapAngle + spreadEvent.Spread / 2,
-                    ammoSpreadComp.Count);
+                    mapAngle + spreadEvent.Spread / 2, ammoSpreadComp.Count); // Euphoria - pka shotguns
 
                 // Original projectile
                 ShootOrThrow(ammoEnt, angles[0].ToVec(), gunVelocity, gun, user);
-                ApplyRangeUpgrade(gun, ammoEnt);
+                ApplyRangeUpgrade(gun, ammoEnt); // Euphroia - pka shotguns
                 shotProjectiles.Add(ammoEnt);
 
                 // Additional spread projectiles
