@@ -1,0 +1,177 @@
+﻿- type: entity
+  id: TransportationUnit
+  parent: DisposalUnit
+  name: transportation unit
+  description: A pneumatic transportation unit used to send people and objects through a tube network.
+
+- type: entity
+  id: TransportationPipe
+  parent: DisposalPipe
+  name: transportation pipe segment
+  description: A pneumatic pipe segment used to construct transportation tube systems.
+  components:
+  - type: Sprite
+    drawdepth: ThickPipe
+    sprite: _Euphoria/TransportTubes/transport_tubes.rsi
+    layers:
+    - map: ["pipe"]
+      state: pipe-s
+  - type: GenericVisualizer
+    visuals:
+      enum.DisposalTubeVisuals.VisualState:
+        pipe:
+          Free: { state: pipe-s }
+          Anchored: { state: pipe-s }
+  - type: TransportationTube
+
+- type: entity
+  id: TransportationTrunk
+  parent: DisposalTrunk
+  name: transportation tube trunk
+  description: A tube trunk used as an entry point for transportation systems.
+  components:
+  - type: Sprite
+    sprite: _Euphoria/TransportTubes/transport_tubes.rsi
+    layers:
+    - map: ["pipe"]
+      state: conpipe-t
+  - type: GenericVisualizer
+    visuals:
+      enum.DisposalTubeVisuals.VisualState:
+        pipe:
+          Free: { state: conpipe-t }
+          Anchored: { state: pipe-t }
+  - type: TransportationTube
+  - type: DisposalEntry
+    holderPrototypeId: TransportationHolder
+
+- type: entity
+  id: TransportationHolder # need to hide spawn, leaving it in the spawn menu for debugging purposes atm
+  parent: DisposalHolder
+  name: transportation pod
+  description: A pod used to transport people and objects through pneumatic tube systems.
+  components:
+  - type: Sprite
+    drawdepth: LowFloors
+    overrideContainerOcclusion: true
+    sprite: _Euphoria/TransportTubes/transport_tubes.rsi
+    state: pod
+  - type: TransportationHolder
+  - type: SubFloorHide
+
+- type: entity
+  id: TransportationBend
+  parent: DisposalBend
+  name: transportation tube bend
+  description: A curved segment of the transportation tube network.
+  components:
+  - type: Sprite
+    sprite: _Euphoria/TransportTubes/transport_tubes.rsi
+    layers:
+    - map: ["pipe"]
+      state: conpipe-c
+  - type: GenericVisualizer
+    visuals:
+      enum.DisposalTubeVisuals.VisualState:
+        pipe:
+          Free: { state: conpipe-c }
+          Anchored: { state: conpipe-c }
+  - type: TransportationTube
+
+- type: entity
+  id: TransportationUnit2
+  name: transportation unit
+  parent: BaseMachinePowered
+  description: A pneumatic transportation unit used to send people and objects through a tube network.
+  placement:
+    mode: SnapgridCenter
+    snap:
+    - Disposal
+  components:
+  - type: Sprite
+    snapCardinals: false
+    sprite: _Euphoria/TransportTubes/transport_tubes.rsi
+    layers:
+    - state: intake
+      map: ["enum.DisposalUnitVisualLayers.Unanchored"]
+    - state: intake
+      map: ["enum.DisposalUnitVisualLayers.Base"]
+    - state: dispover-charge
+      map: ["enum.DisposalUnitVisualLayers.BaseCharging"]
+    - state: intake-closing
+      map: [ "enum.DisposalUnitVisualLayers.OverlayFlush" ]
+    - state: disposal-charging
+      map: [ "enum.DisposalUnitVisualLayers.OverlayCharging" ]
+    - state: intake
+      map: [ "enum.DisposalUnitVisualLayers.OverlayReady" ]
+    - state: dispover-full
+      map: [ "enum.DisposalUnitVisualLayers.OverlayFull" ]
+    - state: dispover-handle
+      map: [ "enum.DisposalUnitVisualLayers.OverlayEngaged" ]
+  - type: DisposalUnit
+  - type: ThrowInsertContainer
+    containerId: disposals
+    probability: 0.67
+  - type: UserInterface
+    interfaces:
+      enum.DisposalUnitUiKey.Key:
+        type: DisposalUnitBoundUserInterface
+  - type: Rummageable
+    table: !type:NestedSelector
+      tableId: RatKingLoot
+  - type: RequireProjectileTarget
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 55
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+          params:
+            volume: -6
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 1
+            max: 1
+  - type: Appearance
+  - type: ContainerContainer
+    containers:
+      disposals: !type:Container
+  - type: StaticPrice
+    price: 70
+  - type: PowerSwitch
+  - type: AutomationSlots
+    slots:
+    - !type:AutomatedContainer
+      input: AutomationSlotInput
+      output: AutomationSlotInput
+      containerId: disposals
+      maxItems: 30
+  - type: Climbable
+    vaultable: false
+  - type: Transform
+    noRot: false

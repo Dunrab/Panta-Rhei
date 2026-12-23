@@ -1,3 +1,4 @@
+using Content.Server._Euphoria.TransportTube;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Disposal.Tube;
 using Content.Shared.Body;
@@ -171,6 +172,19 @@ namespace Content.Server.Disposal.Unit
                 ExitDisposals(holderUid, holder, holderTransform);
                 return false;
             }
+
+            // Euphoria changes start - Transport tubes
+            if (HasComp<TransportationHolderComponent>(holderUid) && HasComp<TransportationTubeComponent>(toUid))
+            {
+                to.Contents.ShowContents = true;
+            }
+
+            if (holder.CurrentTube != null)
+            {
+                holder.PreviousTube = holder.CurrentTube;
+                holder.PreviousDirection = holder.CurrentDirection;
+            }
+            // Euphoria Changes end
 
             if (holder.CurrentTube != null)
             {

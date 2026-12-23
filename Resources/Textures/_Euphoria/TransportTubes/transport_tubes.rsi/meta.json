@@ -1,0 +1,97 @@
+{
+    "version": 1,
+    "license": null,
+    "copyright": null,
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "conpipe-t",
+            "directions": 4
+        },
+        {
+            "name": "pod",
+            "directions": 8
+        },
+        {
+            "name": "conpipe-c",
+            "directions": 4
+        },
+      {
+        "name": "pipe-s",
+        "directions": 4
+      },
+      {
+        "name": "pipe-t",
+        "directions": 4
+      },
+      {
+        "name": "dispover-full",
+        "directions": 4
+      },
+      {
+        "name": "dispover-handle",
+        "directions": 4
+      },
+      {
+        "name": "dispover-charge",
+        "directions": 4
+      },
+      {
+        "name": "disposal-charging",
+        "directions": 4
+      },
+      {
+        "name": "intake",
+        "directions": 4
+      },
+      {
+        "name": "intake-closing",
+        "directions": 4,
+        "delays": [
+          [
+            0.5,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1
+          ],
+          [
+            0.5,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1
+          ],
+          [
+            0.5,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1
+          ],
+          [
+            0.5,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1
+          ]
+        ]
+      }
+    ]
+}
