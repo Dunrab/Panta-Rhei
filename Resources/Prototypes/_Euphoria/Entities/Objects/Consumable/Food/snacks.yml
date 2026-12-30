@@ -70,6 +70,7 @@
   - type: Sprite
     sprite: _Euphoria/Objects/Consumable/Food/dog_bone.rsi
     state: icon
+    scale: 0.7, 0.7
   - type: Item
     size: Small
     sprite: _Euphoria/Objects/Consumable/Food/dog_bone.rsi
@@ -78,3 +79,4 @@
   - type: Tag
     tags:
     - PetWearable
+    - FoodSnack
